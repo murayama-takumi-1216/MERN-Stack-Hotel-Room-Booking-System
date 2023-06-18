@@ -14,6 +14,12 @@ const fs = require('fs');
 const uploadPath = () => {
   const UPLOADS_FOLDER = './public/uploads/users';
 
+  // if not exists to `upload` folder to create
+  if (!fs.existsSync('./public/uploads')) {
+    fs.mkdirSync('./public/uploads', { recursive: true });
+  }
+
+  // if not exists to `users` folder to create
   if (!fs.existsSync(UPLOADS_FOLDER)) {
     fs.mkdirSync(UPLOADS_FOLDER, { recursive: true });
   }
